@@ -10,6 +10,7 @@ import AdyTeknik from './components/projects/adyteknik.tsx'
 import JelantahHub from './components/projects/jelantahhub.tsx'
 import Siperus from './components/projects/siperus.tsx'
 import Ppg from './components/projects/ppg.tsx'
+import PortfolioPdf from './components/PortfolioPdf.tsx'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -17,6 +18,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <Routes>
         {/* Halaman Utama */}
         <Route path="/" element={<App />} />
+        <Route path="/certificates" element={<PortfolioPdf />} />
         
         {/* Halaman Detail */}
         <Route path="/projects/drpkp" element={<Drpkp />} />

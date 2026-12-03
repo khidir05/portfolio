@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AiFillThunderbolt } from "react-icons/ai";
 import { IoMail, IoCall, IoLogoWhatsapp } from "react-icons/io5";
 import { TbBrandGithub } from "react-icons/tb";
 import { RxOpenInNewWindow } from "react-icons/rx";
-import { Link } from "react-router-dom";
+import { FiFileText } from "react-icons/fi";
+import { Link, useLocation } from "react-router-dom";
 
 const cn = (...classes: (string | undefined)[]) => classes.filter(Boolean).join(" ");
 
@@ -23,6 +24,20 @@ const SectionTitle = ({ title, titleNo }: { title: string; titleNo: string }) =>
 
 const Index = () => {
   const [activeExp, setActiveExp] = useState(0);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace("#", "");
+    const timer = window.setTimeout(() => {
+      const elem = document.getElementById(id);
+      if (elem) {
+        const top = elem.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
   const techStack = [
     "JavaScript (ES6+)", "TypeScript", "React / Next.js", "Tailwind CSS", 
@@ -126,11 +141,23 @@ const Index = () => {
           {/* Lanjutan Teks */}
           <p className="text-base md:text-lg text-textDark font-medium max-w-2xl leading-relaxed mt-2 lg:mt-4">
 A Detail-oriented Informatics Engineering graduate and Frontend Engineer with comprehensive experience in full-stack web development and software quality assurance. Proficient in building responsive user interfaces using React, JavaScript, and modern frameworks, with a strong understanding of API integration and system optimization. Proven track record of delivering clean, production-ready code through agile development and rigorous testing methodologies.          </p>
-          <a href="https://github.com/khidir05" target="_blank" rel="noreferrer" className="mt-4 lg:mt-8">
-            <button className="px-8 py-4 border border-textGreen rounded text-textGreen font-mono text-sm hover:bg-textGreen/10 transition-colors duration-300">
+          <div className="flex flex-wrap items-center gap-4 mt-4 lg:mt-8">
+            <a
+              href="https://github.com/khidir05"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center px-8 py-4 min-h-[44px] border border-textGreen rounded text-textGreen font-mono text-sm hover:bg-textGreen/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-textGreen"
+            >
               Check out my projects!
-            </button>
-          </a>
+            </a>
+            <Link
+              to="/certificates"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[44px] border border-textGreen/50 bg-[#112240]/70 rounded text-textLight font-mono text-sm hover:border-textGreen hover:text-textGreen hover:bg-textGreen/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-textGreen"
+            >
+              <FiFileText className="text-textGreen text-base" />
+              <span>View Certificates &amp; PDF</span>
+            </Link>
+          </div>
         </motion.div>
 
         {/* Kolom Kanan: FOTO UNTUK DESKTOP (Sembunyi di HP, tampil di layar besar) */}
@@ -253,6 +280,21 @@ A Detail-oriented Informatics Engineering graduate and Frontend Engineer with co
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-10 flex justify-start"
+        >
+          <Link
+            to="/certificates"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] border border-textGreen rounded text-textGreen font-mono text-sm hover:bg-textGreen/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-textGreen"
+          >
+            <FiFileText className="text-base" />
+            <span>View Certificates &amp; Portfolio PDF</span>
+          </Link>
+        </motion.div>
       </section>
 
       {/* 04. Projects */}
