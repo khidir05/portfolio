@@ -140,7 +140,8 @@ const Index = () => {
 
           {/* Lanjutan Teks */}
           <p className="text-base md:text-lg text-textDark font-medium max-w-2xl leading-relaxed mt-2 lg:mt-4">
-A Detail-oriented Informatics Engineering graduate and Frontend Engineer with comprehensive experience in full-stack web development and software quality assurance. Proficient in building responsive user interfaces using React, JavaScript, and modern frameworks, with a strong understanding of API integration and system optimization. Proven track record of delivering clean, production-ready code through agile development and rigorous testing methodologies.          </p>
+            A diploma graduate in Informatics Engineering from the Cilacap State Polytechnic with proven skills in software development and electrical systems. Experienced in building businesses across the digital and maintenance sectors, driving innovation, solving customer problems, and leading strategic direction.
+          </p>
           <div className="flex flex-wrap items-center gap-4 mt-4 lg:mt-8">
             <a
               href="https://github.com/khidir05"
@@ -203,8 +204,8 @@ A Detail-oriented Informatics Engineering graduate and Frontend Engineer with co
             viewport={{ once: true }}
             className="w-full text-textDark flex flex-col gap-6 text-base md:text-lg leading-relaxed text-left"
           >
-            <p>I am a Diploma student in Informatics Engineering at the State Polytechnic of Cilacap, with a strong interest in hardware integration and electrical systems. Alongside my academic background, I have gained practical experience as a freelance web developer and developed an entrepreneurial mindset by establishing and managing a herbal beverage business.</p>
-            <p>As a multi-talented individual, I combine a strong passion for learning with a structured mindset to remain solution-oriented across various fields. Supported by confident public speaking skills and experience in managing my own business, I am ready to contribute to a professional environment that demands technical precision, creativity, and continuous self-development.</p>
+            <p>I am a diploma graduate in Informatics Engineering from the Cilacap State Polytechnic. I have a strong interest in technology, proven by skills and experience in the fields of software and electrical systems knowledge I have gained through formal education, self-study, and professional collaboration with others. By this, I have the ability to learn everything quickly.</p>
+            <p>Through all of this, I have successfully built several businesses in the digital sector, maintenance, and other business fields. In the process, I have developed the ability to manage businesses, drive innovation, address customer needs, solve customer problems, and exercise the courage required to lead the strategic direction of a business.</p>
             <p className="text-textLight font-semibold mt-2">Here are a few technologies I’ve been working with recently:</p>
             <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-3 text-sm font-mono mt-2">
               {techStack.map((tech, i) => (
@@ -262,7 +263,7 @@ A Detail-oriented Informatics Engineering graduate and Frontend Engineer with co
         <SectionTitle title="Education & Course" titleNo="3" />
         <div className="mt-12 flex flex-col gap-12 max-w-5xl text-left">
           {[
-            { title: "Diploma of Informatics Engineering", place: "Politeknik Negeri Cilacap", date: "2023 - Present", desc: "Acquiring robust knowledge in computer networking, software engineering, mobile/web development, and expanding foundations in hardware systems." },
+            { title: "Diploma of Informatics Engineering", place: "Cilacap State Polytechnic", date: "Diploma Graduate", desc: "Completed formal studies in computer networking, software engineering, mobile/web development, and foundations in electrical and hardware systems." },
             { title: "Coding Camp (Web Developer)", place: "Dicoding Indonesia x DBS Foundation", date: "2023", desc: "Graduated from an intensive scholarship program focused on full-stack web development, software architecture, and professional career readiness." }
           ].map((edu, i) => (
             <motion.div 
